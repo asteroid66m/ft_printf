@@ -86,8 +86,6 @@ Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `bo
 
 # AI Usage (Yapay Zekâ Kullanımı)
 
-Yapay zeka olarak Claude'u kullandım.
-
 Kod: Kodun sonda kalan `%` ve geçersiz dönüşümler gibi özel durumlarda nasıl davrandığını sordum, geçersiz dönüşümlerle ilgili kısmı aldığım cevaplardan sonra kendim değiştirdim.
 
 Makefile: Kuralların yapısını yapay zekadan aldığım örneklerle kurdum. Denemelerimdeki hataları da yapay zekâ yardımıyla düzelttim.
