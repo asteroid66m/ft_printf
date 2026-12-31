@@ -6,7 +6,7 @@
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 22:45:25 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/31 17:00:17 by muhammek         ###   ########.fr       */
+/*   Updated: 2026/12/31 18:16:39 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,5 @@ int	ft_f_check(va_list *box, char c)
     else if (c == '%')
         return (ft_character('%'));
     else
-        return (0);
+        return (ft_character('%') + ft_character(c));
 }
