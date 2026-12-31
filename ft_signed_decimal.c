@@ -6,7 +6,7 @@
 /*   By: muhammek@student.42kocaeli.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/31 00:47:30 by muhammek          #+#    #+#             */
-/*   Updated: 2026/12/31 17:18:06 by muhammek         ###   ########.fr       */
+/*   Updated: 2026/12/31 18:35:31 by muhammek         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 
 int    ft_decimal(int d)
 {
-    char    *ps;
+    char    *pm;
     int len;
 
-    ps = ft_itoa(d);
-    if (!ps)
+    pm = ft_itoa(d);
+    if (!pm)
         return (0);
-    len = ft_string(ps);
-    free(ps);
+    len = ft_string(pm);
+    free(pm);
     return (len);
 }
