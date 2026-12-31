@@ -13,15 +13,15 @@
 #include "ft_printf.h"
 #include <stdlib.h>
 
-int    ft_decimal(int d)
+int	ft_decimal(int d)
 {
-    char    *pm;
-    int len;
+	char	*pm;
+	int		len;
 
-    pm = ft_itoa(d);
-    if (!pm)
-        return (0);
-    len = ft_string(pm);
-    free(pm);
-    return (len);
+	pm = ft_itoa(d);
+	if (!pm)
+		return (0);
+	len = ft_string(pm);
+	free(pm);
+	return (len);
 }

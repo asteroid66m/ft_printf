@@ -12,8 +12,8 @@
 
 #include "ft_printf.h"
 
-int    ft_character(char c)
+int	ft_character(char c)
 {
-    ft_putchar_fd(c, 1);
-    return (1);
+	ft_putchar_fd(c, 1);
+	return (1);
 }
