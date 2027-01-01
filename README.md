@@ -4,7 +4,7 @@
 
 `printf` fonksiyonu karakterleri, stringleri, sayıları ve pointer adreslerini biçimlendirilmiş şekilde ekrana çıktı olarak gösteren bir fonksiyondur.
 
-`ft_printf`, 42 müfredatında yer alan ve `printf` fonksiyonunun temel özelliklerini yeniden yazdığım bir projedir. `putnbr` ve `putstr` gibi her veri türü için ayrı bir fonksiyon çağırmak yerine; karakter, string, sayı ve pointer adreslerini tek bir çağrıda yazdırmayı sağlar.
+`ft_printf`, 42 müfredatında yer alan ve `printf` fonksiyonunun temel özelliklerini yeniden yazdığım bir projedir. Projenin amacı, değişken sayıda argüman alan (variadic) fonksiyonların nasıl çalıştığını öğrenmektir. `putnbr` ve `putstr` gibi her veri türü için ayrı bir fonksiyon çağırmak yerine; karakter, string, sayı ve pointer adreslerini tek bir çağrıda yazdırmayı sağlar.
 
 Örneğin ekrana `Yaş: 20` yazdırmak için:
 
@@ -17,18 +17,19 @@ ft_putchar_fd('\n', 1);
 // ft_printf ile
 ft_printf("Yaş: %d\n", 20);
 ```
-İlk yöntemde her veri türü için ayrı bir fonksiyon çağırmak gerekirken, `ft_printf` metni ve sayıyı tek çağrıda yazdırır. Bunu metnin içindeki `%d` gibi ifadeleri sıradaki argümanla değiştirerek yapar.
 
-Proje derlendiğinde `libftprintf.a` isimli statik bir kütüphane oluşur. Böylece `ft_printf` fonksiyonunu başka projelerde de kullanabilir.
+İlk yöntemde her veri türü için ayrı bir fonksiyon çağırmak gerekirken, `ft_printf` metni ve sayıyı tek çağrıda yazdırır. Bunu metnin içindeki `%d` gibi ifadeleri sıradaki argümanla değiştirerek yapar. Fonksiyon, orijinal `printf` gibi, yazdırdığı toplam karakter sayısını döndürür.
+
+Proje derlendiğinde `libftprintf.a` isimli statik bir kütüphane oluşur. Böylece `ft_printf` fonksiyonu başka projelerde de kullanılabilir.
 
 `ft_printf` fonksiyonunun desteklediği dönüşümler:
 
 - `%c`: Tek bir karakter yazdırır.
 - `%s`: Bir string yazdırır.
 - `%p`: `void *` pointer argümanını onaltılık (hexadecimal) biçimde yazdırır.
-- `%d`: Ondalık (10 tabanında) bir sayı yazdırır.
-- `%i`: 10 tabanında bir tam sayı yazdırır.
-- `%u`: İşaretsiz (unsigned) ondalık (10 tabanında) bir sayı yazdırır.
+- `%d`: Ondalık (10 tabanında) bir tam sayı yazdırır.
+- `%i`: 10 tabanında bir tam sayı yazdırır. `printf`'te `%d` ile aynı şekilde çalışır.
+- `%u`: İşaretsiz (unsigned) ondalık (10 tabanında) bir tam sayı yazdırır.
 - `%x`: Bir sayıyı onaltılık (16 tabanında) küçük harfli biçimde yazdırır.
 - `%X`: Bir sayıyı onaltılık (16 tabanında) büyük harfli biçimde yazdırır.
 - `%%`: Bir yüzde işareti yazdırır.
