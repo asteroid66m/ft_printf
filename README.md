@@ -88,7 +88,7 @@ Kod: Kodun sonda kalan `%` ve geçersiz dönüşümler gibi özel durumlarda nas
 
 Makefile: Kuralların yapısını yapay zekadan aldığım örneklerle kurdum. Denemelerimdeki hataları da yapay zekâ yardımıyla düzelttim.
 
-Test: `ft_printf`'in çıktısını orijinal `printf` ile karşılaştıran testleri yapay zekaya yaptırdım. Örneğin `"ab%"` ifadesinin macOS'ta 2, Ubuntu'da -1 döndürdüğünü ve bunun tanımsız davranış olduğunu bu şekilde gördüm. Ayrıca 42'deki trainer'ım Yusuf Balkan'ın hazırladığı `ft_printf` testlerini kendi bilgisayarımda çalıştırarak kodumu kontrol ettim. 
+Test: `ft_printf`'in çıktısını orijinal `printf` ile karşılaştıran testleri yapay zekâya yaptırdım. `"ab%"` ifadesinin macOS'ta 2, Ubuntu'da -1 döndürdüğünü ve bunun tanımsız davranış olduğunu ise ana eğitimden arkadaşım Demir ile tartışırken fark ettim. Ayrıca 42'deki trainer'ım Yusuf Balkan'ın önerisiyle hazırladığı `ft_printf` testlerini kendi bilgisayarımda çalıştırarak kodumu kontrol ettim.
 
 Git: `libft` klasörünün içindeki `.git` yüzünden dosyaların ana repoya eklenmediğini yapay zeka sayesinde fark edip düzelttim.
 
