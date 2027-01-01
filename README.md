@@ -66,7 +66,7 @@ Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `bo
 
 `char` ve `short` argümanlarının `int`'e yükseltilmesi
 
-[https://claude.ai/artifact/XztizMJM4VLVtyC5qMceqq](https://claude.ai/artifact/XztizMJM4VLVtyC5qMceqq) (Clang kaynak kodu üzerinden Türkçe, etkileşimli anlatım)
+[Derleyici char ve short'u nasıl int yapıyor?](https://claude.ai/artifact/XztizMJM4VLVtyC5qMceqq) (Clang kaynak kodu üzerinden Türkçe, etkileşimli anlatım)
 
 `va_list`, `va_start`, `va_arg` ve `va_end`
 
