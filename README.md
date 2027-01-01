@@ -64,6 +64,10 @@ Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `bo
 
 [C11 standart taslağı, N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) (bölüm 6.5.2.2: argümanların tip yükseltmesi, bölüm 7.16: `<stdarg.h>`)
 
+`char` ve `short` argümanlarının `int`'e yükseltilmesi
+
+[Derleyici char ve short'u nasıl int yapıyor?](https://claude.ai/artifact/XztizMJM4VLVtyC5qMceqq) (Clang kaynak kodu üzerinden Türkçe, etkileşimli anlatım)
+
 `va_list`, `va_start`, `va_arg` ve `va_end`
 
 [man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html)
