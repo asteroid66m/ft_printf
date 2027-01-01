@@ -56,7 +56,7 @@ Makefile önce `libft` klasörünü, sonra `ft_printf` dosyalarını derler. İk
 
 `ft_printf` fonksiyonu verilen metni baştan sona karakter karakter gezer ve normal karakterleri olduğu gibi yazdırır. `%` karakterini gördüğünde sonraki harfe bakar, o harf hangi dönüşüme aitse ilgili fonksiyonu çağırır ve sonucu ekrana yazdırır. Sonra metnin kalanını gezmeye devam eder.
 
-`%u`, `%x`, `%X` ve `%p` için sayıyı tabanına (10 veya 16) bölerek basamaklarını buldum ve `malloc` ile ayırdığım `pm` adındaki `char` dizisine sondan başa doğru yazdım. `%d` ve `%i` için ise libft'teki `ft_itoa` fonksiyonunu kullandım.
+`%u`, `%x`, `%X` ve `%p` için sayıyı tabanına (10 veya 16) bölerek basamaklarını buldum ve `malloc` ile ayırdığım `pm` (pointer malloc) adındaki `char` dizisine sondan başa doğru yazdım. `%d` ve `%i` için ise libft'teki `ft_itoa` fonksiyonunu kullandım.
 
 Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `box` adında bir değişken oluşturdum. `va_start` ile argümanları okumaya hazırladım ve `box`'ın adresini `ft_f_check` fonksiyonuna gönderdim. Bu fonksiyon, dönüşüme uygun türü `va_arg` ile okur; örneğin `%d` için `int`, `%s` için `char *`. Okuma bitince `va_end` ile kapattım.
 
