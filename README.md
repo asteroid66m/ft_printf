@@ -20,7 +20,7 @@ ft_printf("Yaş: %d\n", 20);
 
 İlk yöntemde her veri türü için ayrı bir fonksiyon çağırmak gerekirken, `ft_printf` metni ve sayıyı tek çağrıda yazdırır. Bunu metnin içindeki `%d` gibi ifadeleri sıradaki argümanla değiştirerek yapar. Fonksiyon, orijinal `printf` gibi, yazdırdığı toplam karakter sayısını döndürür.
 
-Proje derlendiğinde `libftprintf.a` isimli statik bir kütüphane oluşur. Böylece `ft_printf` fonksiyonu başka projelerde de kullanılabilir.
+Proje derlendiğinde `libftprintf.a` isimli kütüphane oluşur. Böylece `ft_printf` fonksiyonu başka projelerde de kullanılabilir.
 
 `ft_printf` fonksiyonunun desteklediği dönüşümler:
 
