@@ -56,42 +56,42 @@ Makefile önce `libft` klasörünü, sonra `ft_printf` dosyalarını derler. İk
 
 `ft_printf` fonksiyonu verilen metni baştan sona karakter karakter gezer ve normal karakterleri olduğu gibi yazdırır. `%` karakterini gördüğünde sonraki harfe bakar, o harf hangi dönüşüme aitse ilgili fonksiyonu çağırır ve sonucu ekrana yazdırır. Sonra metnin kalanını gezmeye devam eder.
 
-`%u`, `%x`, `%X` ve `%p` için sayıyı tabanına (10 veya 16) bölerek basamaklarını buldum ve `malloc` ile ayırdığım `pm` (pointer malloc) adındaki `char` dizisine sondan başa doğru yazdım. `%d` ve `%i` için ise libft'teki `ft_itoa` fonksiyonunu kullandım.
+`%u`, `%x`, `%X` ve `%p` için sayıyı tabanına (10 veya 16) bölerek basamaklarını buldum ve `malloc` ile ayırdığım `pm` (pointer malloc) adındaki `char` dizisine sondan başa doğru yazdım. Bölme işleminde önce son basamak çıktığı için diziyi sondan doldurdum. Sayının kaç basamaklı olduğu önceden belli olmadığından önce basamakları sayıp o kadar yer ayırdım. `%d` ve `%i` için ise negatif sayıları da çevirebilen, libft'teki `ft_itoa` fonksiyonunu kullandım.
 
-Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `box` adında bir değişken oluşturdum. `va_start` ile argümanları okumaya hazırladım ve `box`'ın adresini `ft_f_check` fonksiyonuna gönderdim. Bu fonksiyon, dönüşüme uygun türü `va_arg` ile okur; örneğin `%d` için `int`, `%s` için `char *`. Okuma bitince `va_end` ile kapattım.
+Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `box` adında bir değişken oluşturdum. `va_start` ile argümanları okumaya hazırladım ve `box`'ın adresini `ft_f_check` fonksiyonuna gönderdim. Adresini göndermemin sebebi, orada okunan argümandan sonra `ft_printf`'in de sıradaki argümandan devam etmesidir. Bu fonksiyon, dönüşüme uygun türü `va_arg` ile okur; örneğin `%d` için `int`, `%s` için `char *`. Okuma bitince `va_end` ile kapattım.
 
 # Resources (Kaynaklar)
 
-[C11 standart taslağı, N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) (bölüm 6.5.2.2: argümanların tip yükseltmesi, bölüm 7.16: `<stdarg.h>`)
+- [C11 standart taslağı, N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) (bölüm 6.5.2.2: argümanların tip yükseltmesi, bölüm 7.16: `<stdarg.h>`)
 
 `char` ve `short` argümanlarının `int`'e yükseltilmesi
 
-[Derleyici char ve short'u nasıl int yapıyor?](https://claude.ai/artifact/XztizMJM4VLVtyC5qMceqq) (Clang kaynak kodu üzerinden Türkçe, etkileşimli anlatım)
+- [Derleyici char ve short'u nasıl int yapıyor?](https://claude.ai/artifact/XztizMJM4VLVtyC5qMceqq) (Clang kaynak kodu üzerinden Türkçe, etkileşimli anlatım)
 
 `va_list`, `va_start`, `va_arg` ve `va_end`
 
-[man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html)
+- [man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html)
 
 `va_list` yapısı
 
- [TinyCC: tccdefs.h, 196-203](https://github.com/TinyCC/tinycc/blob/ec246b34fea6d0ff5851f954194a9cfa392067ce/include/tccdefs.h#L196-L203) (struct'ın C ile yazılmış hali)
-
-[Clang: ASTContext.cpp, 10605-10657](https://github.com/llvm/llvm-project/blob/55439dfae4e450ebf04a21898cdaff7a7ae6efa1/clang/lib/AST/ASTContext.cpp#L10605-L10657) (`CreateX86_64ABIBuiltinVaListDecl`)
+- [TinyCC: tccdefs.h, 196-203](https://github.com/TinyCC/tinycc/blob/ec246b34fea6d0ff5851f954194a9cfa392067ce/include/tccdefs.h#L196-L203) (struct'ın C ile yazılmış hali)
+- [Clang: ASTContext.cpp, 10605-10657](https://github.com/llvm/llvm-project/blob/55439dfae4e450ebf04a21898cdaff7a7ae6efa1/clang/lib/AST/ASTContext.cpp#L10605-L10657) (`CreateX86_64ABIBuiltinVaListDecl`)
 
 `va_arg` nasıl çalışıyor
 
-* [TinyCC: va_list.c, 30-62](https://github.com/TinyCC/tinycc/blob/ec246b34fea6d0ff5851f954194a9cfa392067ce/lib/va_list.c#L30-L62) (`__va_arg`: argümanı register'dan veya stack'ten alma)
+- [TinyCC: va_list.c, 30-62](https://github.com/TinyCC/tinycc/blob/ec246b34fea6d0ff5851f954194a9cfa392067ce/lib/va_list.c#L30-L62) (`__va_arg`: argümanı register'dan veya stack'ten alma)
+- [Clang: X86.cpp, 3378-3393](https://github.com/llvm/llvm-project/blob/55439dfae4e450ebf04a21898cdaff7a7ae6efa1/clang/lib/CodeGen/Targets/X86.cpp#L3378-L3393) (`EmitVAArg`: `gp_offset` kontrolü)
 
-* [Clang: X86.cpp, 3378-3393](https://github.com/llvm/llvm-project/blob/55439dfae4e450ebf04a21898cdaff7a7ae6efa1/clang/lib/CodeGen/Targets/X86.cpp#L3378-L3393) (`EmitVAArg`: `gp_offset` kontrolü)
-
-# AI Usage (Yapay Zekâ Kullanımı)
+# AI Usage (Yapay Zeka Kullanımı)
 
 Kod: Kodun sonda kalan `%` ve geçersiz dönüşümler gibi özel durumlarda nasıl davrandığını sordum, geçersiz dönüşümlerle ilgili kısmı aldığım cevaplardan sonra kendim değiştirdim.
 
-Makefile: Kuralların yapısını yapay zekadan aldığım örneklerle kurdum. Denemelerimdeki hataları da yapay zekâ yardımıyla düzelttim.
+Makefile: Kuralların yapısını yapay zekadan aldığım örneklerle kurdum. Denemelerimdeki hataları da yapay zeka yardımıyla düzelttim.
 
-Test: `ft_printf`'in çıktısını orijinal `printf` ile karşılaştıran testleri yapay zekâya yaptırdım. `"ab%"` ifadesinin macOS'ta 2, Ubuntu'da -1 döndürdüğünü ve bunun tanımsız davranış olduğunu ise ana eğitimden arkadaşım Demir (`hademirk`) ile tartışırken fark ettim. Ayrıca 42'deki trainer'ım Yusuf Balkan'ın (`ybalkan`) hazırladığı `ft_printf` testlerini, onun önerisiyle kendi bilgisayarımda çalıştırarak kodumu kontrol ettim.
+Test: `ft_printf`'in çıktısını orijinal `printf` ile karşılaştıran testleri yapay zekaya yaptırdım. `"ab%"` ifadesinin macOS'ta 2, Ubuntu'da -1 döndürdüğünü ve bunun tanımsız davranış olduğunu ise ana eğitimden arkadaşım Demir (`hademirk`) ile tartışırken fark ettim. Ayrıca 42'deki trainer'ım Yusuf Balkan'ın (`ybalkan`) hazırladığı `ft_printf` testlerini, onun önerisiyle kendi bilgisayarımda çalıştırarak kodumu kontrol ettim.
 
 Git: `libft` klasörünün içindeki `.git` yüzünden dosyaların ana repoya eklenmediğini yapay zeka sayesinde fark edip düzelttim.
 
-README: Bölümlerin düzenini, metinlerin büyük kısmını ve kaynak listesini yapay zekâ ile hazırladım. Bazı kısımları kendim yazıp yapay zekâya düzelttirdim.
+Slayt: Kaynaklardaki "Derleyici char ve short'u nasıl int yapıyor?" sayfasını yapay zekaya hazırlattım. Bayt sırasıyla ilgili soruları sorup test edilmesini istedim.
+
+README: Bölümlerin düzenini, metinlerin büyük kısmını ve kaynak listesini yapay zeka ile hazırladım. Bazı kısımları kendim yazıp yapay zekaya düzelttirdim.
