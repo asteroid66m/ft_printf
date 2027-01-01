@@ -36,8 +36,6 @@ Proje derlendiğinde `libftprintf.a` isimli kütüphane oluşur. Böylece `ft_pr
 
 # Instructions (Kullanım Talimatları)
 
-1. Projeyi derleme
-
 Depoyu klonlayıp `make` komutunu çalıştırın:
 
 ```bash
