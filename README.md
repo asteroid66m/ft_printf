@@ -58,32 +58,29 @@ Makefile önce `libft` klasörünü, sonra `ft_printf` dosyalarını derler. İk
 
 `ft_printf` fonksiyonu verilen metni baştan sona karakter karakter gezer ve normal karakterleri olduğu gibi yazdırır. `%` karakterini gördüğünde sonraki harfe bakar, o harf hangi dönüşüme aitse ilgili fonksiyonu çağırır ve sonucu ekrana yazdırır. Sonra metnin kalanını gezmeye devam eder.
 
-Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `box` adında bir değişken oluşturdum. `va_start` ile argümanları okumaya hazırladım ve `box`'ın adresini `ft_f_check` fonksiyonuna gönderdim. Bu fonksiyon, dönüşüme uygun türü `va_arg` ile okur; örneğin `%d` için `int`, `%s` için `char *`. Okuma bitince `va_end` ile kapattım.
-
 `%u`, `%x`, `%X` ve `%p` için sayıyı tabanına (10 veya 16) bölerek basamaklarını buldum ve `malloc` ile ayırdığım `pm` adındaki `char` dizisine sondan başa doğru yazdım. `%d` ve `%i` için ise libft'teki `ft_itoa` fonksiyonunu kullandım.
+
+Kaç argüman geleceği önceden belli olmadığı için `va_list` türünde `box` adında bir değişken oluşturdum. `va_start` ile argümanları okumaya hazırladım ve `box`'ın adresini `ft_f_check` fonksiyonuna gönderdim. Bu fonksiyon, dönüşüme uygun türü `va_arg` ile okur; örneğin `%d` için `int`, `%s` için `char *`. Okuma bitince `va_end` ile kapattım.
 
 # Resources (Kaynaklar)
 
-`char` argümanının `int` olarak okunması
-
-- [cppreference: Implicit conversions](https://en.cppreference.com/w/c/language/conversion) ("Default argument promotions" kısmı)
-- [Clang: SemaExpr.cpp](https://github.com/llvm/llvm-project/blob/main/clang/lib/Sema/SemaExpr.cpp) (`DefaultArgumentPromotion`)
-- [C11 standart taslağı, N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) (bölüm 6.5.2.2)
+[C11 standart taslağı, N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) (bölüm 6.5.2.2: argümanların tip yükseltmesi, bölüm 7.16: `<stdarg.h>`)
 
 `va_list`, `va_start`, `va_arg` ve `va_end`
 
-- [man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html)
-- [Clang: __stdarg_va_arg.h](https://github.com/llvm/llvm-project/blob/main/clang/lib/Headers/__stdarg_va_arg.h)
+[man 3 stdarg](https://man7.org/linux/man-pages/man3/stdarg.3.html)
 
-`va_list` yapısı ve derleyicinin çalışması
+`va_list` yapısı
 
-- [Clang: ASTContext.cpp](https://github.com/llvm/llvm-project/blob/main/clang/lib/AST/ASTContext.cpp) (`CreateX86_64ABIBuiltinVaListDecl`)
-- [Clang: X86.cpp](https://github.com/llvm/llvm-project/blob/main/clang/lib/CodeGen/Targets/X86.cpp) (`EmitVAArg`)
+ [TinyCC: tccdefs.h, 196-203](https://github.com/TinyCC/tinycc/blob/ec246b34fea6d0ff5851f954194a9cfa392067ce/include/tccdefs.h#L196-L203) (struct'ın C ile yazılmış hali)
 
-`cp` ve `ar` komutları
+[Clang: ASTContext.cpp, 10605-10657](https://github.com/llvm/llvm-project/blob/55439dfae4e450ebf04a21898cdaff7a7ae6efa1/clang/lib/AST/ASTContext.cpp#L10605-L10657) (`CreateX86_64ABIBuiltinVaListDecl`)
 
-- [man 1 cp](https://man7.org/linux/man-pages/man1/cp.1.html)
-- [GNU ar belgesi](https://sourceware.org/binutils/docs/binutils/ar.html)
+`va_arg` nasıl çalışıyor
+
+* [TinyCC: va_list.c, 30-62](https://github.com/TinyCC/tinycc/blob/ec246b34fea6d0ff5851f954194a9cfa392067ce/lib/va_list.c#L30-L62) (`__va_arg`: argümanı register'dan veya stack'ten alma)
+
+* [Clang: X86.cpp, 3378-3393](https://github.com/llvm/llvm-project/blob/55439dfae4e450ebf04a21898cdaff7a7ae6efa1/clang/lib/CodeGen/Targets/X86.cpp#L3378-L3393) (`EmitVAArg`: `gp_offset` kontrolü)
 
 # AI Usage (Yapay Zekâ Kullanımı)
 
